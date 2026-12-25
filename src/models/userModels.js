@@ -7,14 +7,6 @@ class User {
         })
     }
 
-    static async show (){
-        return prisma.user.findMany({
-            orderBy:{
-                created_at:"asc"
-            }
-        })
-    }
-
     static async findByUsername(username){
         return prisma.user.findUnique({
             where:{
@@ -22,23 +14,31 @@ class User {
             }
         })
     }
-
-    static async update(username, dataUser){
-        return prisma.user.update({
+    
+    static async show (id){
+        return prisma.user.findUnique({
             where:{
-                username:username
-            },
-            data:dataUser
+                id:id
+            }
         })
     }
 
-    static async delete (username){
-         return prisma.user.delete({
-            where:{
-                username:username
-            }
-         })
-    }
+    // static async update(username, dataUser){
+    //     return prisma.user.update({
+    //         where:{
+    //             username:username
+    //         },
+    //         data:dataUser
+    //     })
+    // }
+
+    // static async delete (username){
+    //      return prisma.user.delete({
+    //         where:{
+    //             username:username
+    //         }
+    //      })
+    // }
 }
 
 export default User
