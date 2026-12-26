@@ -1,46 +1,36 @@
-// import { Prisma } from "@prisma/client";
+import prisma from "../databases/dbConfig.js"
 
-// // class category {
-// //     static async create(dataCategory){
-// //         return prisma.category.create({
-// //             data:dataCategory
-// //         })
-// //     }
+class Category {
+    static async create(dataCategory){
+        return prisma.category.create({
+            data:dataCategory
+        })
+    }
 
-// //     static async show() {
-// //         return prisma.category.findMany({
-// //             orderBy:{
-// //                 created_at:"asc"
-// //             }
-// //         })
-// //     }
+    static async show() {
+        return prisma.category.findMany({
+            orderBy:{
+                created_at:"asc"
+            }
+        })
+    }
 
-// //     static async showName (name){
-// //         return prisma.category.findUnique({
-// //             where:{
-// //                 where:{
-// //                     name:name
-// //                 }
-// //             }
-// //         })
-// //     }
+    static async update(id, dataCategory) {
+        return prisma.category.update({
+            where:{
+                id:id
+            },
+            data:dataCategory
+        })
+    }
 
-// //     static async update(name, dataCategory){
-// //         return prisma.category.update({
-// //             where:{
-// //                 name:name
-// //             },
-// //             data:dataCategory
-// //         })
-// //     }
+    static async delete (id){
+        return prisma.category.delete({
+            where:{
+                id:id
+            }
+        })
+    }
+}
 
-// //     static async delete (name){
-// //         return prisma.category.delete({
-// //             where:{
-// //                 name:name
-// //             }
-// //         })
-// //     }
-// // }
-
-// export default category
+export default Category

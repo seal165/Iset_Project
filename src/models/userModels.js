@@ -23,22 +23,17 @@ class User {
         })
     }
 
-    // static async update(username, dataUser){
-    //     return prisma.user.update({
-    //         where:{
-    //             username:username
-    //         },
-    //         data:dataUser
-    //     })
-    // }
-
-    // static async delete (username){
-    //      return prisma.user.delete({
-    //         where:{
-    //             username:username
-    //         }
-    //      })
-    // }
+    static async update(id, dataUser){
+        return prisma.user.update({
+            where:{
+                id:id
+            },
+            data:dataUser,
+            omit:{
+                password:true
+            }
+        })
+    }
 }
 
 export default User

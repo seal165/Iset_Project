@@ -21,7 +21,7 @@ export const authenticate = async (req, res, next) => {
     } catch(error) {
         console.error("Authentication error: ", error)
         if (error.name === "JsonWebTokenError") {
-            return req.status(401).json ({
+            return res.status(401).json ({
                 "status":"failed",
                 "message":"Invalid token"
             })

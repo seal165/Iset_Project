@@ -67,76 +67,28 @@ export const showUser = async (req, res) => {
     }
 }
 
-// export const findByUsername = async (req, res) => {
-//     try {
-//         const {Username} = req.params
-//         const findedByUsername = await User.findByUsername(Username)
-//         if (!findedByUsername) {
-//             return res.status(404).json({
-//                 "status":"failed",
-//                 "message":"Data Username tidak ditemukan"
-//             })
-//         }
-//         return res.status(200).json({
-//             "status":"success",
-//             "message":"Data Username ditemukan",
-//             data:findedByUsername
-//         })
-//     } catch(error) {
-//         console.error("Tidak berhasil menampilkan data User berdasarkan Username", error)
-//         return res.status(500).json({
-//             "status":"failed",
-//             "message":"Internal server error"
-//         })
-//     }
-// }
-
-// export const updateUser = async (req, res) => {
-//     try {
-//         const {Username} = req.params
-//         const {fullname} = req.body
-//         const dataToUpdate = {fullname}
-//         const updatedUser = await User.update(Username, dataToUpdate)
-//         if (!updatedUser) {
-//             return res.status(404).json ({
-//                 "status":"failed",
-//                 "messaage":"Data Username tidak ditemukan"
-//             })
-//         }
-//         return res.status(200).json ({
-//             "status":"success",
-//             "message":"Fullname User berhasil diperbarui",
-//             updatedUser
-//         })
-//     } catch(error) {
-//         console.error("Tidak berhasil memperbarui fullnname", error)
-//         return res.status(500).json ({
-//             "status":"failed",
-//             "message":"Internal server error"
-//         })
-//     }
-// }
-
-// export const deleteUser = async (req, res) => {
-//     try {
-//         const {Username} = req.params
-//         const deletedUser = await User.delete(Username)
-//         if (!deletedUser) {
-//             return res.status(404).json ({
-//                 "status":"failed",
-//                 "message":"Data Username tidak ditemukan"
-//             })
-//         }
-//         return res.status(200).json ({
-//             "status":"success",
-//             "message":"Data User berhasil dihapus",
-//             deletedUser
-//         })
-//     } catch(error) {
-//         console.error("Data User tidak berhasil dihapus", error)
-//         return res.status(500).json ({
-//             "status":"failed",
-//             "message":"Internal server error"
-//         })
-//     }
-// }
+export const updateUser = async (req, res) => {
+    try {
+        const {id} = req.params
+        const {fullname} = req.body
+        const dataToUpdate = {fullname}
+        const updatedUser = await User.update(id, dataToUpdate)
+        if (!updatedUser) {
+            return res.status(404).json ({
+                "status":"failed",
+                "messaage":"Data username tidak ditemukan"
+            })
+        }
+        return res.status(200).json ({
+            "status":"success",
+            "message":"Fullname user berhasil diperbarui",
+            updatedUser
+        })
+    } catch(error) {
+        console.error("Tidak berhasil memperbarui fullnname", error)
+        return res.status(500).json ({
+            "status":"failed",
+            "message":"Internal server error"
+        })
+    }
+}
